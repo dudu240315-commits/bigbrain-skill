@@ -1,0 +1,29 @@
+name: Release skill zip
+
+# Each change to SKILL.md publishes a new release with bigbrain-skill.zip.
+# GitHub counts downloads of that zip; the README badge shows the total.
+on:
+  push:
+    branches: [main]
+    paths:
+      - SKILL.md
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build zip and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ github.run_number }}
+        run: |
+          mkdir bigbrain-skill
+          cp SKILL.md bigbrain-skill/
+          zip -r bigbrain-skill.zip bigbrain-skill
+          gh release create "$TAG" bigbrain-skill.zip --title "$TAG" --notes "Automatic release of SKILL.md"
