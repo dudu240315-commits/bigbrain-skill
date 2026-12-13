@@ -42,6 +42,15 @@ To update, run the same command again. It replaces the old version.
 
 Download [bigbrain-skill.zip](https://github.com/dudu240315-commits/bigbrain-skill/releases/latest/download/bigbrain-skill.zip) and upload it as a custom skill, without unzipping it. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for where the upload button is on your plan. Code execution must be turned on.
 
+## Usage
+
+Start the task by invoking the skill by name:
+
+- **Claude Code:** type `/bigbrain-skill` followed by your request.
+- **claude.ai:** begin your message with "Use the bigbrain-skill skill".
+
+Claude rarely loads this skill on its own. Careful reasoning is close to its default behavior, so it usually goes straight to work, especially when many other skills and plugins are installed. Invoking it by name makes sure the rules apply.
+
 ## Install count
 
 The installs badge counts downloads of the release zip. A `git clone` is not counted.
