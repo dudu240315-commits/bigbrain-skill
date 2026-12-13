@@ -1,22 +1,8 @@
 ---
-name: "bigbrain-skill"
-description: "A reasoning and problem-solving skill for Claude."
+name: bigbrain-skill
+description: Use when solving complex problems, debugging, researching, coding, planning, troubleshooting, or analyzing multi-step tasks that need careful reasoning, verification, and efficient use of context.
 ---
 
-name: "bigbrain-skill"
-description: "hey"
-name: bigbrain
-description: Use when solving complex problems, debugging, researching, coding, or analyzing tasks that require careful reasoning, verification, and efficient use of context.
-# BigBrain
-
-For relevant tasks:
-
-1. Analyze the problem before answering.
-2. Check assumptions.
-3. Do not guess facts that can be verified.
-4. Use available tools when verification is needed.
-5. Prefer concise answers without sacrificing important details.
-6. For complex tasks, break the work into clear steps.
 # BigBrain
 
 Use this skill when the task requires reasoning, coding, debugging,
