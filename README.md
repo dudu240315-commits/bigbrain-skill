@@ -5,15 +5,16 @@
 
 A Claude skill for careful reasoning on hard tasks. It makes Claude understand the real goal, check its assumptions, verify instead of guessing, make the smallest safe change, and check its answer before replying.
 
-Claude loads it on its own for complex problems, debugging, research, coding, planning, troubleshooting and other multi-step work.
+Claude loads it on its own for debugging, code changes, reviews, research, plans and other multi-step work.
 
 ## What it does
 
-- **Core behavior:** break big tasks into steps, never invent facts, commands, APIs or results, and inspect existing code before changing it.
-- **Coding:** find the root cause, keep working code working, and make targeted changes instead of rewrites.
-- **Debugging:** reproduce the problem, test the likeliest causes first, apply the smallest fix, and confirm it worked.
-- **Research:** separate verified facts from assumptions, prefer primary sources, and check dates.
-- **Final check:** before answering, Claude checks that it answered the actual request and made no unsupported assumptions.
+- **Core behavior:** scale the effort to the task, separate facts from assumptions, and never invent facts, commands, APIs or results. Something counts as verified only if Claude ran it, read it, tested it or found it in a reliable source.
+- **Coding:** read the code and its callers first, fix the root cause once, make the smallest change in the project's own style, and run the project's tests and checks.
+- **Debugging:** reproduce the problem, test the likeliest cause first, apply the smallest fix, and run the reproduction again. If a fix fails, find the wrong assumption instead of stacking guesses.
+- **Research:** prefer primary sources, check dates, say when sources disagree, and give sources.
+- **Reporting results:** lead with the answer, and say plainly what was verified and what was not.
+- **Final check:** before answering, Claude checks that it answered the actual request and relied on no unchecked assumption.
 
 The full instructions are in [SKILL.md](SKILL.md).
 
