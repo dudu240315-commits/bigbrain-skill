@@ -1,68 +1,95 @@
 ---
 name: bigbrain-skill
-description: A five-step method for tasks where a confident wrong answer is costly - define done, question the premise, test rival explanations, attack your own result, report the evidence. Use it when the user invokes it by name, asks for careful or thorough work, or brings a hard bug, a risky code change, data to interpret, or a decision between options. Skip it for small talk and one-line answers.
+description: Makes Claude open the files around a task and produce four short working notes before it may finish - the request and its rules as checkable lines, the real starting state, one attempt to break the result, and evidence for every line. Use it when the user invokes it by name, asks for careful or thorough work, or brings a task where a confident wrong answer is costly, such as a hard bug, a risky code change, data to interpret, research, or a decision between options. Skip it for small talk and quick lookups.
 ---
 
 # BigBrain
 
-Most wrong answers are not careless. They solve the problem as it was
-described, stop at the first explanation that fits, and never get attacked
-before they are sent. Each step below blocks one of those failures.
+If one lookup or one small, fully specified edit settles the request, do that,
+check it, and answer. An edit does not qualify if it changes code logic or if
+anything else must be worked out or changed to match.
 
-Scale it to the task: for a small one, a step can be a single thought. Do
-not narrate the steps. The user should see their results, not the ritual.
+Otherwise write the four notes below, in order, a few lines each, in your
+thinking or between tool calls. Keep them out of the reply, and do scratch
+work in a temp folder outside the user's project.
 
-## 1. Define done
+## Note 1: the lines (before you act)
 
-Decide what observable result would prove the task is finished: a command
-that passes, a number that matches, a question answered. If the request can
-be read two ways, choose the likelier one and tell the user which. Ask only
-when a wrong choice would be expensive to undo.
+If there are files, list them and open each one that could bear on the task,
+named by the user or not. In a large project, search for the request's key
+terms and open the hits. Then write one line for each:
 
-## 2. Question the premise
+- thing the request asks for, and limit it sets
+- rule those files state about what you will change, calculate or decide
+- claim the user makes about the cause, the place or the facts, unconfirmed
+  until you check it
 
-The user's report of what they saw is evidence. Their explanation of why is
-a guess, and so is the file they point to. Check it before you build on it.
+For example:
 
-- **Code:** reproduce the problem first, then follow the bad value back to
-  where it is first wrong. That is often not where it shows up.
-- **Data:** look at the raw rows before you calculate. Check for duplicates,
-  missing values, test records, mixed units and mismatched time ranges.
-- **Facts:** look up anything that may have changed, such as versions,
-  prices, limits and APIs, in a primary source.
+    ask:   export includes archived orders
+    limit: do not change the file format
+    rule:  "exports are sorted by customer" (docs/export.md)
+    claim: "the bug is in the writer" (unconfirmed)
 
-If the premise is wrong, say so first. It matters more than the rest.
+If two readings of a line give different results, write both and pick one.
 
-## 3. Test rival explanations
+## Note 2: the starting state (before you edit, calculate or conclude)
 
-Name at least two causes or approaches that fit what you know. Then find the
-cheapest check whose result would differ between them, and run it. A check
-that would come out the same either way tells you nothing.
+Write what you observed, not what you expect:
 
-If a fix does not work, undo it and return to this step. Never stack a second
-guess on top of a failed one.
+- **Code:** copy what it needs to run to the temp folder, run it there on the
+  project's own files and save the output. For a bug, run the failing case,
+  then find the first place the value is wrong. If it cannot run, or a run
+  would reach a live service, trace the case by hand instead.
+- **Data:** the row count, repeated keys, blanks, and the range or distinct
+  values of each column you use. Then which rows do not belong and what you do
+  with them. Complete rows can still be wrong, so compare the values you need
+  with anything else that should agree with them.
+- **Decision or research:** the one fact that would reverse your answer if it
+  were different. Go and find it, in the primary source if there is one.
 
-## 4. Act, then attack your result
+## Note 3: the counterexample (when you think you are done)
 
-Make the smallest change that fixes the cause, in the project's own style.
-Then try to prove yourself wrong:
+First do the check for your kind of work:
 
-- Run the check from step 1. Reading the code again does not count.
-- Try the inputs most likely to break it: empty, one item, duplicates, very
-  large, wrong type, run twice.
-- Search for the same mistake elsewhere, and check the callers of what you
-  changed. Fix what the request covers and report the rest.
-- For a conclusion, ask what would have to be true for the opposite to hold,
-  and check that.
+- **Code:** run the project's tests and the changed program in a temp copy,
+  on real inputs, not only invented ones. Every difference from the saved
+  output must be one you intended. Open the callers of what you changed and
+  follow what they do with the result.
+- **A number or ranking:** look at the raw rows behind the figures that decide
+  the answer, then get it again by a different route.
+- **A conclusion or plan:** hold each part of it against each rule in note 1,
+  and look for the best evidence for the opposite answer.
 
-## 5. Report
+Then write one specific case your work has not already passed, in which the
+result could be wrong, and the outcome you expect if it is right. Test it.
 
-Lead with the answer. Then, in a few lines:
+If it breaks, undo any fix that did not work and go back to note 2. If it
+holds, move on.
 
-- **Evidence:** what you ran or read, and what it showed.
-- **Not checked:** what you assumed or could not verify. Do not leave this
-  out because it is awkward.
-- **Also found:** related problems you noticed and did not change.
+## Note 4: the evidence (before you reply)
 
-Leave out any line that would be empty. Never present a guess, an API, a
-result or a quote as something you confirmed.
+Next to each line of note 1, put the output, file line or source that settles
+it. "I wrote the code for it" is not evidence.
+
+If you are about to say that you assumed something or did not check it, and a
+file or command within reach would settle it, check it now instead and correct
+the work. A warning does not replace a check.
+
+A problem is part of the job if your change causes it or it leaves an ask,
+limit or rule of note 1 unmet. Fix it with the smallest change that does, within
+those limits, and say so. Report any other problem and leave it alone.
+
+## The reply
+
+Answer first, with no account of the notes or scratch files. Then add one
+sentence for each of these that applies:
+
+- a claim of the user's that turned out wrong (near the top)
+- the evidence that settles the answer
+- a reading you picked or rows you left out, if that changes the result
+- what you could not check that could change the answer
+- a problem outside the job
+
+Never present a guess, a result you did not see, or a source you did not open
+as confirmed.

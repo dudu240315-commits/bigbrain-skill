@@ -3,17 +3,30 @@
 [![Installs](https://img.shields.io/github/downloads/dudu240315-commits/bigbrain-skill/total?label=installs)](https://github.com/dudu240315-commits/bigbrain-skill/releases)
 [![License: MIT](https://img.shields.io/github/license/dudu240315-commits/bigbrain-skill)](LICENSE)
 
-A Claude skill for tasks where a confident wrong answer is costly: hard bugs, risky code changes, data to interpret, and decisions between options. It gives Claude a five-step method instead of general advice.
+A Claude skill for tasks where a confident wrong answer is costly: hard bugs, risky code changes, data to interpret, and decisions between options. Claude has to write four short working notes before it may finish. The notes stay out of the reply.
 
 ## What it does
 
-1. **Define done:** decide what observable result would prove the task is finished.
-2. **Question the premise:** treat your diagnosis as a guess, reproduce the problem, and look at the raw data for duplicates, test records and mixed units before calculating.
-3. **Test rival explanations:** name at least two, then run the cheapest check that tells them apart.
-4. **Act, then attack the result:** make the smallest change, try inputs that could break it, and look for the same mistake elsewhere.
-5. **Report:** the answer first, then the evidence, what was not checked, and related problems found.
+1. **The request:** open the files around the task, then list what is asked, the limits, the project's own rules, and your claims about the cause, which stay unconfirmed until checked.
+2. **The starting state:** run the code or look at the raw data before changing or calculating anything.
+3. **The counterexample:** try to break the result with a case it has not already passed.
+4. **The evidence:** match every line of the first note to an output, file line or source. Anything a file or command can settle is checked, not just mentioned.
+
+Small, fully specified requests skip the notes.
 
 The full instructions are in [SKILL.md](SKILL.md).
+
+## Test results
+
+Tasks solved on a held-out set of 7 (code changes, a bug, data questions, decisions from documents) that was not used to write the skill:
+
+| Model | No skill | Previous version | This version |
+|---|---|---|---|
+| Haiku | 17/35 | 20/35 | **30/35** |
+| Sonnet | 12/14 | 14/14 | 14/14 |
+| Opus | 13/14 | 14/14 | 14/14 |
+
+The gain is clear on the smaller model. Sonnet and Opus solve most of these tasks without help, so the set is too easy to show a difference there. Runs take longer: 37 seconds on average instead of 20 on Haiku.
 
 ## Install
 
