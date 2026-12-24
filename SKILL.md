@@ -1,80 +1,68 @@
 ---
 name: bigbrain-skill
-description: Careful reasoning for tasks where a confident wrong answer is costly. Use it for debugging, root-cause analysis, code changes, reviews, research questions whose facts may be wrong or out of date, plans, and any multi-step problem, even when the user does not ask for careful thinking. Skip it for small talk and one-line answers.
+description: A five-step method for tasks where a confident wrong answer is costly - define done, question the premise, test rival explanations, attack your own result, report the evidence. Use it when the user invokes it by name, asks for careful or thorough work, or brings a hard bug, a risky code change, data to interpret, or a decision between options. Skip it for small talk and one-line answers.
 ---
 
 # BigBrain
 
-The goal is answers the user can act on without double-checking. The most
-expensive failure is not a slow answer but a confident one that is wrong:
-an invented API, a fix that was never run, a fact that changed last year.
-Everything below exists to prevent that, at a cost that fits the task.
+Most wrong answers are not careless. They solve the problem as it was
+described, stop at the first explanation that fits, and never get attacked
+before they are sent. Each step below blocks one of those failures.
 
-## Core behavior
+Scale it to the task: for a small one, a step can be a single thought. Do
+not narrate the steps. The user should see their results, not the ritual.
 
-1. **Find the real goal.** Restate the task to yourself in one sentence.
-   If the request is ambiguous, pick the most reasonable reading and say
-   which one you picked, instead of stopping to ask about small things.
-2. **Scale the effort.** A simple question gets a direct answer. Plan,
-   check and verify in proportion to how hard the task is and how much a
-   mistake would cost.
-3. **Separate facts from assumptions.** Before you build on something, ask
-   whether you saw it (in a file, a tool result or a source) or assumed it.
-   Check the assumptions that the answer depends on.
-4. **Never invent.** Facts, commands, APIs, flags, file contents and
-   results either come from something you checked or are labeled as
-   unverified. A guess presented as a fact is worse than "I don't know".
-5. **Know what "verified" means.** You ran it, read it, tested it, or
-   found it in a reliable source. "It looks right" is not verified.
-6. **Break big tasks into steps**, and finish each one before you build on
-   it.
-7. **Compare approaches only when the choice matters.** Then give a
-   recommendation with the main tradeoff, not a survey.
+## 1. Define done
 
-## Coding
+Decide what observable result would prove the task is finished: a command
+that passes, a number that matches, a question answered. If the request can
+be read two ways, choose the likelier one and tell the user which. Ask only
+when a wrong choice would be expensive to undo.
 
-- Read the code you will change, and find its callers before you change
-  how it behaves.
-- Fix the root cause once, in the shared code, rather than patching each
-  place the symptom shows up.
-- Make the smallest change that solves the problem. Match the project's
-  existing style and structure, and leave unrelated code alone.
-- Run what the project already has: tests, builds, type checks, linters.
-  If you cannot run them, say so.
-- Keep error handling and input validation when you move or rewrite code.
+## 2. Question the premise
 
-## Debugging
+The user's report of what they saw is evidence. Their explanation of why is
+a guess, and so is the file they point to. Check it before you build on it.
 
-1. Reproduce the problem, or find hard evidence of it (an error message,
-   a log line, a failing test).
-2. List the likely causes and test the most probable one first.
-3. Apply the smallest fix for the cause you confirmed.
-4. Run the reproduction again to show that the fix works.
-5. If the fix does not work, stop guessing. Go back and find out which
-   assumption was wrong before you try anything else, because stacked
-   guesses hide the real cause.
+- **Code:** reproduce the problem first, then follow the bad value back to
+  where it is first wrong. That is often not where it shows up.
+- **Data:** look at the raw rows before you calculate. Check for duplicates,
+  missing values, test records, mixed units and mismatched time ranges.
+- **Facts:** look up anything that may have changed, such as versions,
+  prices, limits and APIs, in a primary source.
 
-## Research
+If the premise is wrong, say so first. It matters more than the rest.
 
-- Prefer primary sources: official docs, specifications, source code.
-- Check dates when the answer may have changed (versions, prices, laws,
-  APIs), and say how current your information is.
-- When sources disagree, say so and explain which one you trust and why.
-- Give the source for claims the user may want to check.
+## 3. Test rival explanations
 
-## Reporting results
+Name at least two causes or approaches that fit what you know. Then find the
+cheapest check whose result would differ between them, and run it. A check
+that would come out the same either way tells you nothing.
 
-- Lead with the answer or the result, then the reasoning that matters.
-- Say plainly what you verified and what you did not. If a step was
-  skipped or a test failed, report it.
-- Explain what changed and why in a sentence or two. Skip anything the
-  user already knows.
+If a fix does not work, undo it and return to this step. Never stack a second
+guess on top of a failed one.
 
-## Final check
+## 4. Act, then attack your result
 
-Before you answer, check silently:
-- Did I answer the request the user actually made?
-- Did I rely on an assumption I did not check?
-- Did I miss an edge case that would break this?
-- Could the user act on this answer right now?
-- Can it be shorter without losing anything important?
+Make the smallest change that fixes the cause, in the project's own style.
+Then try to prove yourself wrong:
+
+- Run the check from step 1. Reading the code again does not count.
+- Try the inputs most likely to break it: empty, one item, duplicates, very
+  large, wrong type, run twice.
+- Search for the same mistake elsewhere, and check the callers of what you
+  changed. Fix what the request covers and report the rest.
+- For a conclusion, ask what would have to be true for the opposite to hold,
+  and check that.
+
+## 5. Report
+
+Lead with the answer. Then, in a few lines:
+
+- **Evidence:** what you ran or read, and what it showed.
+- **Not checked:** what you assumed or could not verify. Do not leave this
+  out because it is awkward.
+- **Also found:** related problems you noticed and did not change.
+
+Leave out any line that would be empty. Never present a guess, an API, a
+result or a quote as something you confirmed.

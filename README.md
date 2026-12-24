@@ -3,18 +3,15 @@
 [![Installs](https://img.shields.io/github/downloads/dudu240315-commits/bigbrain-skill/total?label=installs)](https://github.com/dudu240315-commits/bigbrain-skill/releases)
 [![License: MIT](https://img.shields.io/github/license/dudu240315-commits/bigbrain-skill)](LICENSE)
 
-A Claude skill for careful reasoning on hard tasks. It makes Claude understand the real goal, check its assumptions, verify instead of guessing, make the smallest safe change, and check its answer before replying.
-
-Claude loads it on its own for debugging, code changes, reviews, research, plans and other multi-step work.
+A Claude skill for tasks where a confident wrong answer is costly: hard bugs, risky code changes, data to interpret, and decisions between options. It gives Claude a five-step method instead of general advice.
 
 ## What it does
 
-- **Core behavior:** scale the effort to the task, separate facts from assumptions, and never invent facts, commands, APIs or results. Something counts as verified only if Claude ran it, read it, tested it or found it in a reliable source.
-- **Coding:** read the code and its callers first, fix the root cause once, make the smallest change in the project's own style, and run the project's tests and checks.
-- **Debugging:** reproduce the problem, test the likeliest cause first, apply the smallest fix, and run the reproduction again. If a fix fails, find the wrong assumption instead of stacking guesses.
-- **Research:** prefer primary sources, check dates, say when sources disagree, and give sources.
-- **Reporting results:** lead with the answer, and say plainly what was verified and what was not.
-- **Final check:** before answering, Claude checks that it answered the actual request and relied on no unchecked assumption.
+1. **Define done:** decide what observable result would prove the task is finished.
+2. **Question the premise:** treat your diagnosis as a guess, reproduce the problem, and look at the raw data for duplicates, test records and mixed units before calculating.
+3. **Test rival explanations:** name at least two, then run the cheapest check that tells them apart.
+4. **Act, then attack the result:** make the smallest change, try inputs that could break it, and look for the same mistake elsewhere.
+5. **Report:** the answer first, then the evidence, what was not checked, and related problems found.
 
 The full instructions are in [SKILL.md](SKILL.md).
 
