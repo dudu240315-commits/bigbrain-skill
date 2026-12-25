@@ -22,9 +22,9 @@ Tasks solved on a held-out set of 7 (code changes, a bug, data questions, decisi
 
 | Model | No skill | Previous version | This version |
 |---|---|---|---|
-| Haiku | 17/35 | 20/35 | **30/35** |
-| Sonnet | 12/14 | 14/14 | 14/14 |
-| Opus | 13/14 | 14/14 | 14/14 |
+| Haiku 5.5 | 17/35 | 20/35 | **30/35** |
+| Sonnet 5.5 | 12/14 | 14/14 | 14/14 |
+| Opus 5.5 | 13/14 | 14/14 | 14/14 |
 
 The gain is clear on the smaller model. Sonnet and Opus solve most of these tasks without help, so the set is too easy to show a difference there. Runs take longer: 37 seconds on average instead of 20 on Haiku.
 
@@ -54,12 +54,12 @@ Download [bigbrain-skill.zip](https://github.com/dudu240315-commits/bigbrain-ski
 
 ## Usage
 
-Start the task by invoking the skill by name:
+Claude loads the skill on its own when you give it a task on your files or data, or a question you will act on. In a clean Claude Code setup it loaded in 71 of 78 runs of such requests, and in 0 of 60 runs of small talk, translations and quick questions. If you have many other skills or plugins, it may load less often.
+
+To be sure it is used, invoke it by name:
 
 - **Claude Code:** type `/bigbrain-skill` followed by your request.
 - **claude.ai:** begin your message with "Use the bigbrain-skill skill".
-
-Claude rarely loads this skill on its own. Careful reasoning is close to its default behavior, so it usually goes straight to work, especially when many other skills and plugins are installed. Invoking it by name makes sure the rules apply.
 
 ## Install count
 

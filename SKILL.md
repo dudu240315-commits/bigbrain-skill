@@ -1,6 +1,6 @@
 ---
 name: bigbrain-skill
-description: Makes Claude open the files around a task and produce four short working notes before it may finish - the request and its rules as checkable lines, the real starting state, one attempt to break the result, and evidence for every line. Use it when the user invokes it by name, asks for careful or thorough work, or brings a task where a confident wrong answer is costly, such as a hard bug, a risky code change, data to interpret, research, or a decision between options. Skip it for small talk and quick lookups.
+description: Use when starting any task on the user's files or data, such as a bug, failing test, code change, refactor, migration, data question, report, log or review, and before answering any question the user will act on, such as a plan, an estimate, a diagnosis, a choice between options, or whether a limit, price or version is still current. Always load it as the first step, before reading a file, running a command or answering, in any language. Skip it only for small talk, writing or translating text, general explanations, quick lookups and one-line edits.
 ---
 
 # BigBrain
